@@ -1,0 +1,1502 @@
+[
+ {
+  "id": 1,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "What is the key idea of a Recurrent Neural Network (RNN)?",
+  "options": [
+   "Every input is processed completely independently of all others",
+   "The output from the previous step is fed as input to the current step",
+   "It clusters unlabeled data without any hidden state",
+   "It only works on fixed-size images"
+  ],
+  "answer": "B",
+  "explanation_en": "An RNN carries information from one time step to the next, which makes it a sequence model.",
+  "explanation_ar": "الإجابة الصح: B. فكرة الـ RNN ببساطة إن عندها \"ذاكرة\". بدل ما كل input يتعالج لوحده، الحالة بتاعة الخطوة اللي فاتت بتتبعت كمان للخطوة الحالية. فكّر فيها زي لما بتقرأ جملة: فهمك للكلمة اللي بتقراها دلوقتي بيعتمد على الكلمات اللي قبلها. الاختيار A ده وصف الشبكة العادية (كل input لوحده)، وC غلط لأن الـ RNN فيها hidden state أصلًا، وD غلط لأن الـ RNN متصممة للـ sequences مش للصور ثابتة الحجم."
+ },
+ {
+  "id": 2,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Which of the following is NOT naturally a sequence-model task?",
+  "options": [
+   "Speech recognition",
+   "Sentiment classification of a sentence",
+   "Video activity recognition",
+   "Classifying one independent 28x28 digit image with a plain feed-forward network"
+  ],
+  "answer": "D",
+  "explanation_en": "A single independent image has no time or word order, so no sequence model is needed.",
+  "explanation_ar": "الإجابة الصح: D. السؤال بيسأل عن اللي \"مش\" sequence. الصورة الواحدة المستقلة (زي رقم مكتوب بخط اليد 28×28) مفيهاش ترتيب زمني ولا كلمات ورا بعض، فالشبكة العادية كفاية معاها. أما التعرف على الكلام، وتحليل مشاعر الجملة، وتمييز النشاط في الفيديو، فكلهم بيعتمدوا على الترتيب (صوت عبر الزمن، كلمات ورا بعض، فريمات ورا بعض)، وده بالظبط شغل الـ sequence models."
+ },
+ {
+  "id": 3,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "For the sentence “Harry Potter and Hermione Granger invented a new spell”, what is Tx?",
+  "options": [
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "answer": "C",
+  "explanation_en": "Tx is the number of input elements: Harry, Potter, and, Hermione, Granger, invented, a, new, spell = 9.",
+  "explanation_ar": "الإجابة الصح: C (يعني 9). Tx هو عدد عناصر الـ input، يعني عدد الكلمات في الجملة. عدّها معايا واحدة واحدة: Harry (1)، Potter (2)، and (3)، Hermione (4)، Granger (5)، invented (6)، a (7)، new (8)، spell (9). غلطة شائعة إنك تعدّ الأسماء بس أو تنسى الكلمات الصغيرة زي and وa، بس الـ Tx بيعدّ كل الكلمات."
+ },
+ {
+  "id": 4,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "In the named-entity example Y = 1 1 0 1 1 0 0 0 0, what is y<3> and why?",
+  "options": [
+   "1, because “and” is a name",
+   "0, because “and” is not a name",
+   "0, because it is the last word",
+   "1, because it comes after a name"
+  ],
+  "answer": "B",
+  "explanation_en": "The 3rd word is “and”, and label 0 means not a name.",
+  "explanation_ar": "الإجابة الصح: B. الـ Y بتقولك لكل كلمة: هل هي اسم (1) ولا لأ (0). الكلمة التالتة في الجملة هي \"and\"، وده حرف عطف مش اسم شخص، فـ y<3> = 0. وتقدر تتأكد من الشكل كله: 1 1 0 1 1 معناها Harry Potter (and) Hermione Granger، يعني الاسمين وبينهم \"and\" بصفر. الاختيارات اللي فيها 1 غلط لأن \"and\" مش اسم أبدًا."
+ },
+ {
+  "id": 5,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "In the notation x(i)<t>, what does it represent?",
+  "options": [
+   "The t-th element of the input sequence of training example i",
+   "The i-th element of the t-th training example",
+   "The output at time t",
+   "The length of sequence i"
+  ],
+  "answer": "A",
+  "explanation_en": "The superscript (i) picks the training example and <t> picks the position in the sequence.",
+  "explanation_ar": "الإجابة الصح: A. الترميز x(i)<t> فيه حاجتين: الرقم اللي بين الأقواس (i) بيقولك أنهي مثال تدريب (أنهي جملة)، والرقم اللي بين الأقواس المثلثة <t> بيقولك أنهي كلمة جوه الجملة دي. فالمعنى: الكلمة رقم t في الجملة رقم i. خلّي بالك من الاختيار B لأنه معكوس، وهو فخ شائع في الامتحانات."
+ },
+ {
+  "id": 6,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Which statement about Tx(i) is correct?",
+  "options": [
+   "It must be the same constant for every training example",
+   "It always equals the vocabulary size",
+   "It always equals Ty(i)",
+   "It is the input length of example i and can differ across examples"
+  ],
+  "answer": "D",
+  "explanation_en": "Sentences have different lengths, so Tx(i) varies from one example to another.",
+  "explanation_ar": "الإجابة الصح: D. الجمل مش بنفس الطول: ممكن جملة تبقى 5 كلمات وجملة تانية 20 كلمة. فـ Tx(i) هو طول الـ input للمثال رقم i بس، وبيتغير من مثال للتاني (وكذلك Ty(i)). الاختيار A غلط لأنه بيقول إنه ثابت، وC غلط لأن Tx مش لازم يساوي Ty في كل المشاكل (في الترجمة مثلًا الطولين بيختلفوا)."
+ },
+ {
+  "id": 7,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Labels: 1 = person, 2 = city, 3 = currency, 4 = book name, 0 = other. What is the correct labeling of “Sara bought Dune in Cairo”?",
+  "options": [
+   "1 0 2 0 4",
+   "0 0 4 0 2",
+   "1 0 4 0 2",
+   "1 3 4 0 2"
+  ],
+  "answer": "C",
+  "explanation_en": "Sara = person (1), bought = 0, Dune = book (4), in = 0, Cairo = city (2).",
+  "explanation_ar": "الإجابة الصح: C. نمشي كلمة كلمة بالأكواد اللي في السؤال: Sara اسم شخص فـ 1، bought فعل فـ 0، Dune اسم كتاب فـ 4، in حرف جر فـ 0، Cairo مدينة فـ 2. يبقى الترتيب 1 0 4 0 2. الاختيارات التانية غلط لأنها إما بتبدّل ترتيب الأكواد أو بتحط 3 (عملة) على كلمة bought وهي مفيهاش أي عملة."
+ },
+ {
+  "id": 8,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "What is the usual way to build the vocabulary list for an NLP model?",
+  "options": [
+   "Take the m most frequently occurring words from your texts (or from an online list of frequent words)",
+   "Keep every typo and rare word in alphabetical order",
+   "Keep only the verbs",
+   "Pick words randomly"
+  ],
+  "answer": "A",
+  "explanation_en": "The vocabulary holds the m most common words, typically 30,000 to 50,000 in modern applications.",
+  "explanation_ar": "الإجابة الصح: A. بنبني الـ vocabulary بإننا ناخد أكتر m كلمة بتتكرر في النصوص اللي معانا (أو من لستة جاهزة لأكتر الكلمات شيوعًا على النت). في التطبيقات الحديثة الحجم غالبًا بين 30 و50 ألف كلمة. مش منطقي نحط كل الكلمات النادرة والـ typos لأن الحجم هيبقى ضخم والفايدة قليلة، ولا نحط الأفعال بس، ولا نختار عشوائي."
+ },
+ {
+  "id": 9,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "What is the purpose of the <UNK> token?",
+  "options": [
+   "It marks the end of a sentence",
+   "It represents words that are not in the vocabulary",
+   "It pads short sequences to the maximum length",
+   "It marks the start of a sequence"
+  ],
+  "answer": "B",
+  "explanation_en": "Any unseen word is mapped to <UNK> and gets its own one-hot index.",
+  "explanation_ar": "الإجابة الصح: B. تخيّل إن الموديل قابل كلمة مش موجودة في الـ vocabulary بتاعه (كلمة نادرة أو اسم جديد). بدل ما يحصل error، بنرمزلها بـ <UNK> (اختصار unknown) وبنديها index خاص بيها في الـ one-hot. يعني <UNK> هو \"كلمة مجهولة\" مش علامة نهاية جملة ولا حاجة بتعمل padding."
+ },
+ {
+  "id": 10,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "The vocabulary has 10,000 words. What does the one-hot vector of a single word look like?",
+  "options": [
+   "10,000 numbers all equal to 0.0001",
+   "100 numbers",
+   "One scalar index only",
+   "10,000 numbers with exactly one 1 and the rest 0"
+  ],
+  "answer": "D",
+  "explanation_en": "One-hot means the vector length equals the vocabulary size, with a 1 only at the word's index.",
+  "explanation_ar": "الإجابة الصح: D. الـ one-hot vector طوله بيساوي حجم الـ vocabulary (هنا 10,000)، وكله أصفار إلا خانة واحدة = 1 في مكان الـ index بتاع الكلمة. شبّهها بلوحة فيها 10,000 لمبة كلها مطفية وإنت منوّر لمبة واحدة بس، هي اللي بتمثل الكلمة. الاختيار A مش one-hot لأن فيه قيم كتير مش صفر."
+ },
+ {
+  "id": 11,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "A speech recognizer hears something that could be “to”, “two”, “too” or “toe”. How does a language model help?",
+  "options": [
+   "It only uses the audio volume",
+   "It picks one at random",
+   "It assigns a higher probability to the sentence that is more plausible, so that one is chosen",
+   "It picks the shortest spelling"
+  ],
+  "answer": "C",
+  "explanation_en": "Language models score how likely each candidate sentence is, which resolves homophones.",
+  "explanation_ar": "الإجابة الصح: C. الكلمات to / two / too / toe نطقها شبه بعض، فالصوت لوحده مش كفاية يحدد أنهي واحدة. هنا بييجي دور الـ language model: بيحسب احتمال كل جملة محتملة ويختار الأكتر منطقية. مثلًا \"I want to go\" أرجح بكتير من \"I want two go\". الاختيارات التانية (حجم الصوت، العشوائية، الأقصر في الكتابة) مش منطقية."
+ },
+ {
+  "id": 12,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Which is the first problem of using a standard (fully connected) network for sequence tasks?",
+  "options": [
+   "Inputs and outputs can have different lengths in different examples",
+   "It has too few parameters",
+   "It cannot use the sigmoid function",
+   "It cannot be trained with backpropagation"
+  ],
+  "answer": "A",
+  "explanation_en": "Padding to a maximum length is possible but not a good solution.",
+  "explanation_ar": "الإجابة الصح: A. المشكلة الأولى في الشبكة العادية إنها بتتوقع عدد مدخلات ثابت، لكن الجمل أطوالها مختلفة. ممكن نعمل padding لأطول طول، بس ده حل مش كويس لأنه بيهدر حسابات وبيعقّد الموضوع. الـ RNN بتتعامل مع أي طول لأنها بتكرر نفس الخطوة على كل كلمة."
+ },
+ {
+  "id": 13,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "What is the second problem of a standard network on text?",
+  "options": [
+   "It cannot output probabilities",
+   "It does not share features learned across different positions of the text",
+   "It needs labeled images",
+   "It always underfits"
+  ],
+  "answer": "B",
+  "explanation_en": "A word learned at position 1 is not recognized at position 5, which also inflates the parameter count.",
+  "explanation_ar": "الإجابة الصح: B. المشكلة التانية إن الشبكة العادية \"مش بتشارك اللي اتعلمته\" بين المواضع. يعني لو اتعلمت إن كلمة Harry اسم وهي في أول الجملة، هتحتاج تتعلم تاني لو ظهرت في نص الجملة. الـ RNN بتستخدم نفس الأوزان في كل خطوة، فبتوفر parameters وبتعمّم أحسن. الاختيارات التانية (احتمالات، صور، underfit) ملهاش علاقة بالنقطة دي."
+ },
+ {
+  "id": 14,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Sharing features across positions in an RNN is most similar to which idea?",
+  "options": [
+   "Dropout",
+   "Batch normalization",
+   "Max pooling",
+   "Weight sharing of convolution filters in a CNN"
+  ],
+  "answer": "D",
+  "explanation_en": "Like a CNN filter reused over the image, RNN weights are reused at every time step.",
+  "explanation_ar": "الإجابة الصح: D. مشاركة الأوزان عبر المواضع هي نفس فكرة الـ CNN: الـ filter الواحد بيتزلق على الصورة كلها فبيكتشف نفس الشكل في أي مكان. الـ RNN بتعمل نفس الفكرة بس على \"الزمن\" بدل \"المكان\". أما Dropout وBatch norm وMax pooling فكلها حاجات تانية خالص."
+ },
+ {
+  "id": 15,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "How is a<0> usually initialized?",
+  "options": [
+   "With zeros (sometimes randomly)",
+   "With ones",
+   "With the one-hot of the first word",
+   "With y<1>"
+  ],
+  "answer": "A",
+  "explanation_en": "There is no previous step at t = 1, so the initial activation is normally a vector of zeros.",
+  "explanation_ar": "الإجابة الصح: A. a<0> هي الحالة الأولية قبل أول كلمة. وقتها مفيش حالة سابقة، فعادةً بنحطها أصفار (وأحيانًا قيم عشوائية صغيرة). مش منطقي تكون one-hot الكلمة الأولى ولا y<1> لأن الاتنين لسه ما اتحسبوش أو دول input/output مش حالة بداية."
+ },
+ {
+  "id": 16,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "The hidden layer has 100 neurons. What is the shape of Waa?",
+  "options": [
+   "(100, nx)",
+   "(ny, 100)",
+   "(100, 100)",
+   "(1, 100)"
+  ],
+  "answer": "C",
+  "explanation_en": "Waa maps the previous hidden state (100) to the new hidden state (100).",
+  "explanation_ar": "الإجابة الصح: C. Waa بتحوّل الحالة المخفية القديمة (100 قيمة) للحالة المخفية الجديدة (100 قيمة)، فشكلها (100, 100). القاعدة السهلة: (عدد الخلايا المخفية, عدد الخلايا المخفية). الشكل (100, nx) ده بتاع Wax، و(ny, 100) بتاع Wya."
+ },
+ {
+  "id": 17,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "64 hidden neurons and nx = 10,000. What is the shape of Wax?",
+  "options": [
+   "(10000, 64)",
+   "(64, 10000)",
+   "(64, 64)",
+   "(10000, 10000)"
+  ],
+  "answer": "B",
+  "explanation_en": "Wax is (NoOfHiddenNeurons, nx).",
+  "explanation_ar": "الإجابة الصح: B. Wax بتاخد الـ input (حجمه nx = 10,000) وتحوله لخلايا الـ hidden (64)، فشكلها (64, 10000). القاعدة: (عدد الخلايا المخفية, nx). يعني الصفوف هي اللي طالع من المصفوفة والأعمدة هي اللي داخل. لو عكستهم هتطلع الشكل بتاع الاختيار A وده غلط."
+ },
+ {
+  "id": 18,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "64 hidden neurons and ny = 5. What is the shape of Wya?",
+  "options": [
+   "(64, 64)",
+   "(64, 5)",
+   "(1, 64)",
+   "(5, 64)"
+  ],
+  "answer": "D",
+  "explanation_en": "Wya is (ny, NoOfHiddenNeurons).",
+  "explanation_ar": "الإجابة الصح: D. Wya بتحوّل الـ hidden (64 قيمة) للـ output (ny = 5)، فشكلها (5, 64) يعني (ny, hidden). نفس القاعدة: الصفوف = اللي طالع، الأعمدة = اللي داخل."
+ },
+ {
+  "id": 19,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Which weight matrix is the “memory” the RNN tries to maintain from previous steps?",
+  "options": [
+   "Wax",
+   "Wya",
+   "Waa",
+   "The output bias by"
+  ],
+  "answer": "C",
+  "explanation_en": "Waa multiplies a<t-1>, carrying past information forward.",
+  "explanation_ar": "الإجابة الصح: C. Waa هي المصفوفة اللي بتتضرب في a<t-1> يعني الحالة القديمة، فهي اللي بتنقل المعلومة من خطوة للتانية، وده معنى \"الذاكرة\". Wax بتتعامل مع الـ input الحالي، وWya مع تحويل الحالة لـ output، والـ bias by بس ثابت بيتضاف على الـ output."
+ },
+ {
+  "id": 20,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Which expression correctly gives the hidden activation a<t>?",
+  "options": [
+   "g(Waa·a<t-1> + Wax·x<t> + ba)",
+   "g(Wya·a<t> + by)",
+   "g(Wax·x<t>) only",
+   "softmax(Waa·x<t>)"
+  ],
+  "answer": "A",
+  "explanation_en": "The new state combines the previous state and the current input; option B is the output equation.",
+  "explanation_ar": "الإجابة الصح: A. المعادلة الأساسية للـ RNN: الحالة الجديدة = دالة تنشيط g (غالبًا tanh) على (Waa × الحالة القديمة + Wax × الإدخال الحالي + bias). يعني بتجمع \"اللي فاكره\" مع \"اللي داخل دلوقتي\". الاختيار B معادلة الـ output مش الـ hidden، وC وD ناقصين أو مش صح."
+ },
+ {
+  "id": 21,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "A tiny RNN has Waa of size 3x3, Wax of size 3x2, Wya of size 1x3, ba with 3 values and by with 1 value. How many parameters does it have?",
+  "options": [
+   "18",
+   "20",
+   "22",
+   "24"
+  ],
+  "answer": "C",
+  "explanation_en": "9 + 6 + 3 + 3 + 1 = 22.",
+  "explanation_ar": "الإجابة الصح: C (يعني 22). نعدّ الـ parameters واحدة واحدة: Waa حجمها 3×3 = 9، Wax حجمها 3×2 = 6، Wya حجمها 1×3 = 3، ba فيه 3 قيم، وby فيه قيمة واحدة. المجموع: 9 + 6 + 3 + 3 + 1 = 22. نصيحة: دايمًا اكتب الأرقام تحت بعض عشان ماتنساش bias."
+ },
+ {
+  "id": 22,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "For named-entity recognition where each word is labeled name (1) or not name (0), which output activation fits each time step?",
+  "options": [
+   "ReLU",
+   "Sigmoid",
+   "Linear",
+   "No activation"
+  ],
+  "answer": "B",
+  "explanation_en": "A binary decision per word needs a probability between 0 and 1.",
+  "explanation_ar": "الإجابة الصح: B. لو كل كلمة إما اسم (1) أو مش اسم (0) فده تصنيف ثنائي، والـ sigmoid بيطلّع احتمال بين 0 و1 فهو الأنسب. الـ ReLU والـ linear مش بيطلعوا احتمال، ومينفعش من غير activation خالص لأن مفيش حاجة تحوّل الرقم لقرار."
+ },
+ {
+  "id": 23,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Sentiment classification (a sentence goes in, one rating comes out) is which RNN type?",
+  "options": [
+   "One-to-many",
+   "Many-to-many with equal lengths",
+   "One-to-one",
+   "Many-to-one"
+  ],
+  "answer": "D",
+  "explanation_en": "Many input words produce a single output.",
+  "explanation_ar": "الإجابة الصح: D. جملة كاملة (كلمات كتير) بتدخل، وبيطلع تقييم واحد بس (زي عدد النجوم). كتير لواحد يبقى many-to-one. تخيّله زي إنك تقرأ ريفيو كامل وفي الآخر تديله نجوم. one-to-many العكس: واحد بيطلّع كتير."
+ },
+ {
+  "id": 24,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Generating a melody from a single starting note or genre label is which RNN type?",
+  "options": [
+   "One-to-many",
+   "Many-to-one",
+   "Many-to-many with equal lengths",
+   "One-to-one"
+  ],
+  "answer": "A",
+  "explanation_en": "One input produces a whole output sequence.",
+  "explanation_ar": "الإجابة الصح: A. نوتة أو نوع موسيقى واحد داخل، ولحن كامل طالع. واحد لكتير يبقى one-to-many. زي إنك تدّي المغني أول نغمة وهو يكمّل الباقي. أما many-to-one فكتير داخل وواحد طالع (زي تحليل المشاعر)."
+ },
+ {
+  "id": 25,
+  "topic": "RNN basics and sequence data",
+  "topic_ar": "أساسيات الـ RNN وبيانات التسلسل",
+  "question": "Machine translation, where the input and output sentences have different lengths, is best described as:",
+  "options": [
+   "Many-to-one",
+   "Many-to-many with Tx != Ty (encoder-decoder style)",
+   "One-to-one",
+   "One-to-many"
+  ],
+  "answer": "B",
+  "explanation_en": "Both input and output are sequences, and their lengths need not match.",
+  "explanation_ar": "الإجابة الصح: B. في الترجمة بتدخل جملة (مثلًا إنجليزي) وبتطلع جملة (عربي)، وطولهم مش لازم يتساوى (Tx ≠ Ty). يعني هي many-to-many بس بطول مختلف، وبنستخدم معاها بنية encoder-decoder. الاختيارات التانية بتفترض واحد من الاتنين (input أو output) واحد بس، وده مش حاصل في الترجمة."
+ },
+ {
+  "id": 26,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is the main problem of naive RNNs on long sequences?",
+  "options": [
+   "Exploding vocabulary size",
+   "Too few weights",
+   "Vanishing gradients, which make long-term dependencies hard to learn",
+   "They cannot use softmax"
+  ],
+  "answer": "C",
+  "explanation_en": "Gradients shrink as they travel back through many time steps.",
+  "explanation_ar": "الإجابة الصح: C. المشكلة المشهورة للـ RNN العادية مع الجمل الطويلة هي الـ vanishing gradients: الـ gradient بيصغر جدًا وهو راجع بالـ backprop لورا، فالشبكة متقدرش تتعلم من الكلمات البعيدة. يعني بتنسى اللي حصل من بدري. باقي الاختيارات (حجم الـ vocabulary، قلة الأوزان، softmax) مش هي سبب المشكلة."
+ },
+ {
+  "id": 27,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Unrolled over 10,000 time steps, an RNN behaves like a network with about:",
+  "options": [
+   "10,000 deep layers, which is very hard to optimize",
+   "1 layer",
+   "100 layers",
+   "As many layers as the vocabulary size"
+  ],
+  "answer": "A",
+  "explanation_en": "Each time step acts like another layer.",
+  "explanation_ar": "الإجابة الصح: A. لما بنفرد (unroll) الـ RNN على 10,000 خطوة، كل خطوة بتبقى زي layer، فبيبقى عندك شبكة عميقة جدًا (10,000 layer) وده صعب في التدريب. وزي ما اتعلمنا في الـ deep networks، كل ما الشبكة تعمق بتزيد احتمالية الـ vanishing gradient."
+ },
+ {
+  "id": 28,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In “The cat, which already ate ..., was full” versus “The cats, which already ate ..., were full”, what must the model learn?",
+  "options": [
+   "That “milk” is a noun",
+   "That “full” is an adjective",
+   "That every sentence ends with “full”",
+   "That “was” agrees with “cat” and “were” with “cats”, even with many words in between"
+  ],
+  "answer": "D",
+  "explanation_en": "This is a long-term dependency, exactly what naive RNNs struggle with.",
+  "explanation_ar": "الإجابة الصح: D. في الجملتين: \"cat ... was\" و\"cats ... were\"، الفعل لازم يتفق مع الفاعل رغم إن بينهم كلام كتير. يعني الموديل لازم \"يفتكر\" إن الفاعل كان مفرد ولا جمع من مسافة بعيدة. ده اسمه long-term dependency، والـ RNN العادية ضعيفة فيه. الاختيارات التانية (milk اسم، full صفة...) حقائق لغوية مش هي المقصودة."
+ },
+ {
+  "id": 29,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is a direct consequence of vanishing gradients?",
+  "options": [
+   "Weights grow to infinity",
+   "Early time steps get tiny updates, so distant information is poorly learned",
+   "Training becomes much faster",
+   "The loss always becomes zero"
+  ],
+  "answer": "B",
+  "explanation_en": "The network effectively forgets what happened many steps ago.",
+  "explanation_ar": "الإجابة الصح: B. لما الـ gradient بيتلاشى، الخطوات الأولى في الجملة بتاخد تحديثات ضئيلة جدًا، فالموديل مابيتعلمش العلاقات البعيدة. يعني بينسى المعلومات القديمة. وهو مش بيخلي التدريب أسرع، ومش بيخلي الأوزان تنفجر (دي مشكلة تانية اسمها exploding gradients)، ولا الـ loss بيبقى صفر."
+ },
+ {
+  "id": 30,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Which pair of architectures was designed to handle this problem?",
+  "options": [
+   "CNN and GAN",
+   "MLP and SVM",
+   "GRU and LSTM",
+   "k-means and PCA"
+  ],
+  "answer": "C",
+  "explanation_en": "Their gates control what to keep and what to forget.",
+  "explanation_ar": "الإجابة الصح: C. الـ GRU والـ LSTM اتصمموا مخصوص عشان يحلوا المشكلة دي بإنهم بيستخدموا gates بتتحكم إيه اللي يتحفظ وإيه اللي يتنسي. الاختيارات التانية (CNN وGAN، MLP وSVM، k-means وPCA) ملهاش علاقة بالمشكلة دي."
+ },
+ {
+  "id": 31,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Why do gradients vanish during backpropagation through time?",
+  "options": [
+   "Many factors smaller than 1 are multiplied across time steps, so the signal shrinks exponentially",
+   "The learning rate is infinite",
+   "The data is unlabeled",
+   "The biases are zero"
+  ],
+  "answer": "A",
+  "explanation_en": "A product of many small numbers goes to almost zero.",
+  "explanation_ar": "الإجابة الصح: A. في الـ backprop through time، الـ gradient بيتضرب في عوامل كتير على طول الخطوات. لو معظم العوامل دي أصغر من 1، الناتج بيصغر بسرعة جدًا (أسّيًا). تخيّل إنك بتضرب 0.5 في نفسه 50 مرة، النتيجة بتقرب من الصفر. وده بيحصل مش بسبب learning rate ولا بسبب إن الداتا من غير labels."
+ },
+ {
+  "id": 32,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "GRU stands for:",
+  "options": [
+   "General Recurrent Unit",
+   "Gradient Reset Unit",
+   "Gated Residual Update",
+   "Gated Recurrent Unit"
+  ],
+  "answer": "D",
+  "explanation_en": "GRU = Gated Recurrent Unit.",
+  "explanation_ar": "الإجابة الصح: D. GRU اختصار Gated Recurrent Unit، ومعناها \"وحدة متكررة ليها بوابات\". الاختصار ده بيتسأل عنه كتير فاحفظه."
+ },
+ {
+  "id": 33,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Compared with LSTM, a GRU has:",
+  "options": [
+   "More gates and more parameters",
+   "A simpler architecture with fewer parameters, so it is often cheaper to train",
+   "No gates at all",
+   "No non-linearity"
+  ],
+  "answer": "B",
+  "explanation_en": "GRU is popular when computational resources are limited.",
+  "explanation_ar": "الإجابة الصح: B. الـ GRU أبسط من الـ LSTM: بوابات أقل ومعاملات (parameters) أقل، فبيتدرب أسهل وأسرع وبيستهلك حسابات أقل. وده مفيد لما الموارد محدودة. بس ده مش معناه إنه أحسن دايمًا، ده مجرد بديل أخف."
+ },
+ {
+  "id": 34,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "How many gates does the standard GRU use?",
+  "options": [
+   "1",
+   "3",
+   "2 (update and reset)",
+   "4"
+  ],
+  "answer": "C",
+  "explanation_en": "Gamma_u is the update gate and Gamma_r is the reset gate.",
+  "explanation_ar": "الإجابة الصح: C. الـ GRU العادي فيه بوابتين بس: update gate (Γu) وreset gate (Γr). الـ LSTM هو اللي فيه 3 بوابات."
+ },
+ {
+  "id": 35,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Which set lists the gates of an LSTM?",
+  "options": [
+   "Input (update), forget and output",
+   "Reset and update only",
+   "Input and output only",
+   "Forget only"
+  ],
+  "answer": "A",
+  "explanation_en": "LSTM has three gates: input/update, forget and output.",
+  "explanation_ar": "الإجابة الصح: A. الـ LSTM فيه 3 بوابات: input (أو update) وforget وoutput. الاختيار B (reset وupdate) دي بوابات الـ GRU، فخلّي بالك متلخبطش بينهم."
+ },
+ {
+  "id": 36,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In a GRU, the update gate Gamma_u controls:",
+  "options": [
+   "How much of the previous state is used when computing the candidate",
+   "How much of the candidate activation is incorporated into the new state",
+   "The softmax output",
+   "The learning rate"
+  ],
+  "answer": "B",
+  "explanation_en": "Option A describes the reset gate instead.",
+  "explanation_ar": "الإجابة الصح: B. الـ update gate بيحدد قد إيه من \"المعلومة الجديدة المقترحة\" (الـ candidate) تدخل في الذاكرة الجديدة. لو قيمته قريبة من 1 يبقى حدّث كتير، ولو قريبة من 0 يبقى سيب القديم زي ما هو. الاختيار A ده وصف الـ reset gate مش الـ update، فده فخ وارد."
+ },
+ {
+  "id": 37,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In a GRU, the reset gate Gamma_r determines:",
+  "options": [
+   "The vocabulary size",
+   "When to stop training",
+   "How much of the candidate is added to the memory",
+   "How much of the previous hidden state to forget (ignore) when computing the candidate"
+  ],
+  "answer": "D",
+  "explanation_en": "Gamma_r multiplies c<t-1> inside the candidate equation.",
+  "explanation_ar": "الإجابة الصح: D. الـ reset gate بيقرر قد إيه من الحالة القديمة تتجاهلها وقت ما بتحسب الـ candidate الجديد. هو بيضرب في c<t-1> جوه معادلة الـ candidate. يعني لو عايز \"تنسى الماضي\" وتبدأ على نضافة، الـ reset gate هو اللي بيعمل كده. الاختيار C ده شغل الـ update gate."
+ },
+ {
+  "id": 38,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In c<t> = Gamma_u*c~<t> + (1 - Gamma_u)*c<t-1>, what happens when Gamma_u = 0?",
+  "options": [
+   "c<t> = c~<t>",
+   "c<t> = 0",
+   "c<t> = c<t-1>, the old memory is copied unchanged",
+   "c<t> = 1"
+  ],
+  "answer": "C",
+  "explanation_en": "The first term vanishes and the second term keeps everything.",
+  "explanation_ar": "الإجابة الصح: C. المعادلة: c<t> = Γu × c̃ + (1 − Γu) × c<t−1>. لو Γu = 0، الحد الأول بيختفي والتاني بيبقى (1 − 0) = 1، فـ c<t> = c<t−1>. يعني الذاكرة بتتنسخ زي ما هي من غير أي تغيير. ده بالظبط اللي بيساعد على الاحتفاظ بمعلومة لمسافة طويلة."
+ },
+ {
+  "id": 39,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In the same equation, what happens when Gamma_u = 1?",
+  "options": [
+   "c<t> = c~<t>, the old memory is completely replaced",
+   "c<t> = c<t-1>",
+   "c<t> = 0",
+   "c<t> = Gamma_r"
+  ],
+  "answer": "A",
+  "explanation_en": "The second term vanishes and only the candidate remains.",
+  "explanation_ar": "الإجابة الصح: A. لو Γu = 1، الحد الأول c̃ بياخد كل الوزن، والتاني (1 − 1) = 0 بيختفي، فـ c<t> = c̃<t>. يعني الذاكرة القديمة بتتمسح وتتبدل بالجديد بالكامل. وده عكس الحالة اللي فاتت."
+ },
+ {
+  "id": 40,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In the “cat ... was” example, Gamma_u is almost 0 (about 0.000001) for the words in between. Why is that useful?",
+  "options": [
+   "To forget the word “cat” quickly",
+   "To keep the memory of “cat” almost intact until “was” is reached",
+   "To speed up the softmax",
+   "To reset the network at every word"
+  ],
+  "answer": "B",
+  "explanation_en": "A near-zero update gate preserves the stored singular/plural information over a long span.",
+  "explanation_ar": "الإجابة الصح: B. في مثال القطة، عايزين الموديل يفتكر إن الفاعل \"cat\" (مفرد) لحد ما يوصل لكلمة \"was\". فالـ Γu بيبقى تقريبًا صفر (حوالي 0.000001) على الكلمات اللي في النص، فالذاكرة بتتحفظ تقريبًا زي ما هي. وعند \"was\" الموديل يستخدم المعلومة المحفوظة ويختار الفعل الصح. لو الـ Γu كان كبير كان الموديل هينسى \"cat\" بسرعة."
+ },
+ {
+  "id": 41,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In a GRU, what is the relation between a<t> and c<t>?",
+  "options": [
+   "a<t> = Gamma_o * c<t>",
+   "a<t> = tanh(c<t>) only",
+   "a<t> = 0",
+   "a<t> = c<t>"
+  ],
+  "answer": "D",
+  "explanation_en": "A GRU has no separate output gate, so the activation equals the memory cell.",
+  "explanation_ar": "الإجابة الصح: D. في الـ GRU مفيش output gate منفصلة، فالـ activation نفسها هي الـ memory cell: a<t> = c<t>. ده فرق بسيط عن الـ LSTM اللي فيه a<t> = Γo × tanh(c<t>). فكرة إن الاتنين نفس الحاجة بتخلي الـ GRU أبسط."
+ },
+ {
+  "id": 42,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In the GRU and LSTM equations, the symbol * means:",
+  "options": [
+   "Matrix product",
+   "Convolution",
+   "Element-wise multiplication",
+   "Concatenation"
+  ],
+  "answer": "C",
+  "explanation_en": "Gates scale each component of the vector separately.",
+  "explanation_ar": "الإجابة الصح: C. النجمة * في المعادلات معناها ضرب عنصر بعنصر (element-wise)، مش ضرب مصفوفات. يعني كل خانة في الـ gate بتتحكم في الخانة المقابلة ليها بس في الذاكرة. ولو كانت ضرب مصفوفات كان الشكل بتاعها اتغير."
+ },
+ {
+  "id": 43,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Which activation functions are used in a GRU/LSTM cell?",
+  "options": [
+   "Sigmoid for the gates and tanh for the candidate c~<t>",
+   "Tanh for the gates and sigmoid for the candidate",
+   "ReLU for everything",
+   "Softmax for the gates"
+  ],
+  "answer": "A",
+  "explanation_en": "Sigmoid outputs 0 to 1 (open/closed), while tanh produces candidate values between -1 and 1.",
+  "explanation_ar": "الإجابة الصح: A. البوابات بتستخدم sigmoid لأن خرجها بين 0 و1، يعني زي مفتاح بيتفتح ويتقفل بدرجات. أما الـ candidate فبيستخدم tanh لأن قيمه بين −1 و1 فتقدر تزوّد أو تنقّص قيمة الذاكرة. لو استخدمنا ReLU أو softmax في البوابات مش هيبقى فيه معنى \"فتح وقفل\"."
+ },
+ {
+  "id": 44,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is the main structural difference between LSTM and GRU memory?",
+  "options": [
+   "LSTM has no memory",
+   "LSTM keeps the cell state c<t> separate from the hidden state a<t>, while in a GRU they are the same",
+   "GRU has more gates than LSTM",
+   "They are identical"
+  ],
+  "answer": "B",
+  "explanation_en": "LSTM maintains a separate memory cell; GRU merges memory and activation.",
+  "explanation_ar": "الإجابة الصح: B. الفرق الأساسي: في الـ LSTM فيه cell state (c) منفصلة عن الـ hidden state (a)، يعني عندك ذاكرة طويلة وذاكرة قصيرة. أما في الـ GRU فالاتنين نفس الحاجة (a = c). والـ GRU بوابات أقل مش أكتر، والاتنين مش متطابقين."
+ },
+ {
+  "id": 45,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What does the forget gate do?",
+  "options": [
+   "Quantifies the importance of new input information",
+   "Produces the final softmax output",
+   "Initializes a<0>",
+   "Decides whether to keep or discard information from the previous time step"
+  ],
+  "answer": "D",
+  "explanation_en": "The forget gate scales the previous cell state.",
+  "explanation_ar": "الإجابة الصح: D. الـ forget gate بيقرر إيه اللي يتشال من الذاكرة القديمة: قيمة قريبة من 1 معناها احتفظ، وقريبة من 0 معناها انسى. وهو أول خطوة في الـ LSTM. الاختيار A ده وصف الـ input gate، وC ده شغل الـ output gate."
+ },
+ {
+  "id": 46,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What does the input (update) gate do in an LSTM?",
+  "options": [
+   "Decides what to forget",
+   "Computes the softmax",
+   "Quantifies the importance of the new information carried by the input",
+   "Shuffles the sequence"
+  ],
+  "answer": "C",
+  "explanation_en": "It controls how much of the candidate is written to memory.",
+  "explanation_ar": "الإجابة الصح: C. الـ input (update) gate بيقيس أهمية المعلومة الجديدة اللي جاية مع الإدخال الحالي، وبيقرر قد إيه منها يدخل الذاكرة. الفرق السهل: الـ forget gate بيقرر إيه \"ينتسي\"، والـ input gate بيقرر إيه \"يتضاف\"."
+ },
+ {
+  "id": 47,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is the role of the output gate in an LSTM?",
+  "options": [
+   "It decides what part of the cell state is exposed as the output: a<t> = Gamma_o * tanh(c<t>)",
+   "It updates the cell state c<t>",
+   "It forgets old information",
+   "It initializes the weights"
+  ],
+  "answer": "A",
+  "explanation_en": "It chooses the word (output) to give based on the current memory.",
+  "explanation_ar": "الإجابة الصح: A. الـ output gate بيقرر إيه الجزء من الذاكرة اللي يظهر كـ output في الخطوة دي: a<t> = Γo × tanh(c<t>). زي لما تكون فاكر حاجات كتير بس بتقول منها بس اللي مناسب للسؤال. تحديث الذاكرة نفسه ده شغل الـ input والـ forget، مش الـ output."
+ },
+ {
+  "id": 48,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In an LSTM, c<t> = Gamma_u*c~<t> + Gamma_f*c<t-1>. How does this differ from the GRU update?",
+  "options": [
+   "The LSTM has no candidate c~",
+   "The LSTM uses an independent forget gate Gamma_f, while the GRU ties it to (1 - Gamma_u)",
+   "The LSTM subtracts the two terms",
+   "There is no difference"
+  ],
+  "answer": "B",
+  "explanation_en": "LSTM has separate update and forget gates.",
+  "explanation_ar": "الإجابة الصح: B. الـ GRU بيربط الإضافة والنسيان ببعض: اللي بيدخل = Γu واللي بيفضل = (1 − Γu). أما الـ LSTM فبيدّي كل واحد بوابة مستقلة (Γu للإضافة وΓf للنسيان)، فهو أكتر مرونة لأن النسبتين مش لازم يكمّلوا بعض. الاتنين فيهم candidate (c̃)، فالاختيار A غلط."
+ },
+ {
+  "id": 49,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is the output range of a sigmoid gate?",
+  "options": [
+   "-1 to 1",
+   "0 to infinity",
+   "-infinity to infinity",
+   "0 to 1"
+  ],
+  "answer": "D",
+  "explanation_en": "Values near 0 close the gate and values near 1 open it.",
+  "explanation_ar": "الإجابة الصح: D. الـ sigmoid خرجه دايمًا بين 0 و1، وعشان كده هي الأنسب للـ gates (0 = مقفول، 1 = مفتوح). المدى من −1 لـ 1 ده بتاع tanh."
+ },
+ {
+  "id": 50,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "What is the output range of tanh?",
+  "options": [
+   "0 to 1",
+   "0 to infinity",
+   "-1 to 1",
+   "-infinity to infinity"
+  ],
+  "answer": "C",
+  "explanation_en": "Tanh is bounded between -1 and 1.",
+  "explanation_ar": "الإجابة الصح: C. دالة tanh خرجها بين −1 و1. وده بيخلّي الـ candidate قادر يزوّد قيمة الذاكرة أو ينقّصها. أما المدى من 0 لـ 1 فده sigmoid."
+ },
+ {
+  "id": 51,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In an LSTM forget-gate example, h<t-1> has 3 values, x<t> has 3 values and there are 3 units. What is the shape of Wf?",
+  "options": [
+   "3x6 (18 weights)",
+   "3x3",
+   "6x6",
+   "6x3"
+  ],
+  "answer": "A",
+  "explanation_en": "Each of the 3 units sees the concatenated vector [h, x] of length 6, so 3*(3+3) = 18.",
+  "explanation_ar": "الإجابة الصح: A (يعني 3×6). كل خلية من الـ 3 بتشوف الإدخال المدمج [h, x] اللي طوله 3 + 3 = 6، فالـ Wf شكلها 3×6 = 18 وزن. القاعدة: (عدد الخلايا) × (حجم h + حجم x). الشكل 3×3 هيبقى لو بس بنتعامل مع h بدون x."
+ },
+ {
+  "id": 52,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Suppose f_t is about [0, 1, 1] and C<t-1> = [5, 5, 5]. What is f_t * C<t-1>?",
+  "options": [
+   "[5, 5, 5]",
+   "[0, 5, 5]",
+   "[0, 0, 0]",
+   "[5, 0, 0]"
+  ],
+  "answer": "B",
+  "explanation_en": "The first memory component is erased, the other two are kept.",
+  "explanation_ar": "الإجابة الصح: B. f = [0, 1, 1] والذاكرة القديمة [5, 5, 5]. نضرب عنصر بعنصر: 0×5 = 0، 1×5 = 5، 1×5 = 5، فالناتج [0, 5, 5]. يعني الخانة الأولى اتنسيت تمامًا والتانية والتالتة اتحفظوا. وده بالظبط معنى الـ forget gate."
+ },
+ {
+  "id": 53,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "The first row of Wf is [0, 0, 0, 0, 0, -1] and [h, x] = [1, 2, 3, 4, 5, 6]. What is the first component of Wf.[h, x] (before adding the bias)?",
+  "options": [
+   "0",
+   "6",
+   "-5",
+   "-6"
+  ],
+  "answer": "D",
+  "explanation_en": "Only the last weight is non-zero: (-1)*6 = -6. After adding the bias 1 you get -5.",
+  "explanation_ar": "الإجابة الصح: D (يعني −6). الصف الأول من Wf كله أصفار إلا آخر وزن = −1. فنضرب: (−1) × 6 = −6، لأن آخر عنصر في [h, x] هو 6. وبعدها بنضيف الـ bias (+1) فيبقى −5، وهو الرقم اللي بيطلع في المثال الكامل بعد كده. فالسؤال طلب القيمة قبل الـ bias."
+ },
+ {
+  "id": 54,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "In an LSTM input gate the pre-activation is [22, 42, 64]. What is i_t = sigmoid(...)?",
+  "options": [
+   "[0, 0, 0]",
+   "[0.5, 0.5, 0.5]",
+   "About [1, 1, 1]",
+   "[22, 42, 64]"
+  ],
+  "answer": "C",
+  "explanation_en": "Sigmoid of a large positive number is almost 1.",
+  "explanation_ar": "الإجابة الصح: C (يعني قريب من [1, 1, 1]). الـ sigmoid لأرقام كبيرة موجبة زي 22 و42 و64 بتقرّب جدًا من 1. يعني الـ input gate مفتوحة تمامًا وبتسمح للمعلومة الجديدة تدخل كلها."
+ },
+ {
+  "id": 55,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "The candidate pre-activation is [22, 42, -62]. What is C~_t = tanh(...)?",
+  "options": [
+   "About [1, 1, -1]",
+   "[22, 42, -62]",
+   "[0, 0, 0]",
+   "About [1, 1, 1]"
+  ],
+  "answer": "A",
+  "explanation_en": "Tanh saturates at +1 for large positive and -1 for large negative values.",
+  "explanation_ar": "الإجابة الصح: A (يعني قريب من [1, 1, −1]). دالة tanh لقيم كبيرة موجبة (22 و42) بتقرّب من 1، ولقيمة كبيرة سالبة (−62) بتقرّب من −1. دايمًا اربط: tanh بتحشر القيم في المدى من −1 لـ 1."
+ },
+ {
+  "id": 56,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "With f_t = [0, 1, 1], C<t-1> = [5, 5, 5], i_t = [1, 1, 1] and C~_t = [1, 1, -1], what is C_t = f_t*C<t-1> + i_t*C~_t?",
+  "options": [
+   "[1, 5, 6]",
+   "[1, 6, 4]",
+   "[6, 6, 4]",
+   "[0, 5, 5]"
+  ],
+  "answer": "B",
+  "explanation_en": "[0, 5, 5] + [1, 1, -1] = [1, 6, 4].",
+  "explanation_ar": "الإجابة الصح: B. القانون: C_t = f × C_{t−1} + i × C̃. الجزء الأول [0, 5, 5] (اللي طلع من السؤال 52)، والتاني [1, 1, 1] × [1, 1, −1] = [1, 1, −1]. نجمع: [0+1, 5+1, 5−1] = [1, 6, 4]. ودي نفس النتيجة اللي بتطلع في المثال الكامل."
+ },
+ {
+  "id": 57,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "Output gate o_t = [0, 0.5, 1] and tanh(C_t) is about [0.76, 0.9999, 0.9993]. Which statement about h_t = o_t * tanh(C_t) is correct?",
+  "options": [
+   "The first element of h_t is 0.76",
+   "h_t equals o_t",
+   "All elements of h_t are close to 1",
+   "The first element of h_t is exactly 0, because the first output-gate value is 0"
+  ],
+  "answer": "D",
+  "explanation_en": "Multiplying by 0 blocks that component, whatever tanh(C_t) is. The third element is about 1 and the second about 0.5.",
+  "explanation_ar": "الإجابة الصح: D. القانون h = o × tanh(C). أول عنصر في o هو 0، وأي حاجة × 0 = 0 بغض النظر عن قيمة tanh(C). يعني الـ output gate قفلت أول خانة تمامًا. التانية ≈ 0.5 والتالتة ≈ 1. وده معناه إن h مش بيساوي o، ومش كل عناصره قريبة من 1."
+ },
+ {
+  "id": 58,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "An LSTM layer has 3 units and the concatenated input [h, x] has size 6. Counting weights and biases for the four transformations (forget, input, candidate, output), how many parameters are there?",
+  "options": [
+   "63",
+   "72",
+   "84",
+   "96"
+  ],
+  "answer": "C",
+  "explanation_en": "Each transformation has 3*6 + 3 = 21 parameters, so 4 * 21 = 84.",
+  "explanation_ar": "الإجابة الصح: C (يعني 84). كل تحويل من الأربعة (forget وinput وcandidate وoutput) حجمه 3 خلايا × 6 مدخلات = 18 وزن، + 3 bias = 21. وعندنا 4 تحويلات: 4 × 21 = 84. نصيحة: متنساش الـ bias ومتنساش إن الـ LSTM فيه 4 تحويلات مش 3."
+ },
+ {
+  "id": 59,
+  "topic": "Vanishing gradients, GRU and LSTM",
+  "topic_ar": "الـ Vanishing gradients والـ GRU والـ LSTM",
+  "question": "A GRU layer of the same size (three transformations: update, reset, candidate) has how many parameters?",
+  "options": [
+   "63",
+   "84",
+   "42",
+   "21"
+  ],
+  "answer": "A",
+  "explanation_en": "3 * 21 = 63, which is 3/4 of the LSTM count and shows why GRU is lighter.",
+  "explanation_ar": "الإجابة الصح: A (يعني 63). الـ GRU فيه 3 تحويلات بس (update وreset وcandidate)، كل واحد 21 parameter: 3 × 21 = 63. ده 3/4 من الـ LSTM (63 مقابل 84)، وده سبب إن الـ GRU أخف وأسرع."
+ },
+ {
+  "id": 60,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Who introduced GANs and when?",
+  "options": [
+   "Geoffrey Hinton, 1986",
+   "Ian Goodfellow, 2014",
+   "Yann LeCun, 1998",
+   "Sepp Hochreiter, 1997"
+  ],
+  "answer": "B",
+  "explanation_en": "Ian Goodfellow introduced GANs in 2014.",
+  "explanation_ar": "الإجابة الصح: B. الـ GANs اتقدمت سنة 2014 على إيد Ian Goodfellow. الأسماء التانية في الاختيارات ليها فضل في حاجات تانية: Hinton في الـ deep learning والـ backprop، وLeCun في الـ CNN، وHochreiter في الـ LSTM."
+ },
+ {
+  "id": 61,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In a GAN, the two networks compete in which kind of framework?",
+  "options": [
+   "A cooperative game",
+   "Supervised regression",
+   "Clustering",
+   "A zero-sum game"
+  ],
+  "answer": "D",
+  "explanation_en": "What one network gains, the other loses.",
+  "explanation_ar": "الإجابة الصح: D. الـ GAN فيه شبكتين، generator وdiscriminator، بيتنافسوا في لعبة zero-sum، يعني مكسب واحدة هو خسارة التانية. تخيّلها زي لعبة بين حرامي بيزوّر فلوس ومحقق بيحاول يكشفها. مش تعاون، ومش regression، ومش clustering."
+ },
+ {
+  "id": 62,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which learning task do GANs perform?",
+  "options": [
+   "Unsupervised learning",
+   "Supervised classification only",
+   "Reinforcement learning only",
+   "None of these"
+  ],
+  "answer": "A",
+  "explanation_en": "They learn to generate data without labels.",
+  "explanation_ar": "الإجابة الصح: A. الـ GAN بيتعلم من بيانات من غير labels، فهو unsupervised. بيتعلم يولّد بيانات شبه الحقيقية من غير ما حد يقوله إيه الصح."
+ },
+ {
+  "id": 63,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "What does “Adversarial” mean in the name GAN?",
+  "options": [
+   "The model uses attention",
+   "The model has only one network",
+   "The networks are trained against each other in an adversarial setting",
+   "The data is augmented"
+  ],
+  "answer": "C",
+  "explanation_en": "Generator and discriminator are trained in opposition.",
+  "explanation_ar": "الإجابة الصح: C. كلمة adversarial معناها \"تنافسية\" أو \"عدائية\": الشبكتين بيتدربوا ضد بعض. الـ generator عايز يخدع والـ discriminator عايز يكشف. الاختيارات التانية (attention، شبكة واحدة، data augmentation) ملهاش علاقة بالكلمة."
+ },
+ {
+  "id": 64,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In a GAN, what is z, the input of the generator?",
+  "options": [
+   "A real image",
+   "Random noise (Gaussian or uniform) that acts as a latent representation",
+   "The output of the discriminator",
+   "The loss value"
+  ],
+  "answer": "B",
+  "explanation_en": "z is the random input of the generator.",
+  "explanation_ar": "الإجابة الصح: B. z هو noise عشوائي (بيتسحب من Gaussian أو Uniform)، وبنعتبره تمثيل كامن (latent) للصورة. الـ generator بياخده ويحوله لعينة (صورة مثلًا). مش صورة حقيقية، ومش output الـ discriminator، ومش الـ loss."
+ },
+ {
+  "id": 65,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "What are the generator's input and output?",
+  "options": [
+   "Input: real image; output: label",
+   "Input: label; output: noise",
+   "Input: fake sample; output: noise",
+   "Input: random noise z; output: a synthetic sample G(z)"
+  ],
+  "answer": "D",
+  "explanation_en": "The generator maps noise to synthetic data.",
+  "explanation_ar": "الإجابة الصح: D. الـ generator بياخد noise z ويطلّع عينة مزيفة G(z). مش بياخد صور حقيقية ولا labels (الـ labels دي بتاعة cGAN اللي هنشوفها بعد كده). والـ input مش fake sample."
+ },
+ {
+  "id": 66,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "What is the discriminator's task?",
+  "options": [
+   "Binary classification: real or fake",
+   "Generating images",
+   "Compressing data",
+   "Translating text"
+  ],
+  "answer": "A",
+  "explanation_en": "It is a binary classifier of real vs generated samples.",
+  "explanation_ar": "الإجابة الصح: A. الـ discriminator بيعمل binary classification: الصورة دي حقيقية ولا مزيفة؟ زي الكاشير بيتأكد إن الورقة المالية مش مزورة. مش هو اللي بيولّد صور (ده شغل الـ generator) ولا بيضغط بيانات ولا بيترجم."
+ },
+ {
+  "id": 67,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "The discriminator outputs a probability between 0 and 1. A value close to 1 means:",
+  "options": [
+   "The sample is fake",
+   "The discriminator is undecided",
+   "The sample is probably real",
+   "The input is invalid"
+  ],
+  "answer": "C",
+  "explanation_en": "A score near 0 suggests fake.",
+  "explanation_ar": "الإجابة الصح: C. الـ discriminator بيطلّع احتمال بين 0 و1: قريب من 1 يعني غالبًا حقيقية، وقريب من 0 يعني غالبًا مزيفة. والقيمة 0.5 يعني \"مش عارف\"."
+ },
+ {
+  "id": 68,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "For image data, the discriminator typically uses:",
+  "options": [
+   "Only recurrent layers",
+   "Convolutional layers (or other relevant architectures) to extract features",
+   "k-means",
+   "Decision trees"
+  ],
+  "answer": "B",
+  "explanation_en": "Convolutional layers extract image features.",
+  "explanation_ar": "الإجابة الصح: B. مع الصور، الـ discriminator بيستخدم convolutional layers عشان يستخرج الـ features. الـ recurrent layers للـ sequences، والـ k-means والـ decision trees مش بيتعاملوا كويس مع الصور بالشكل ده."
+ },
+ {
+  "id": 69,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "The generator loss J_G = -(1/m) sum log D(G(z_i)) is smallest when:",
+  "options": [
+   "D(G(z)) is close to 1",
+   "D(G(z)) is close to 0",
+   "D(G(z)) = 0.5",
+   "D(G(z)) equals D(x)"
+  ],
+  "answer": "A",
+  "explanation_en": "If D(G(z)) = 1 then -log 1 = 0, meaning the generator fooled the discriminator completely.",
+  "explanation_ar": "الإجابة الصح: A. J_G = −log D(G(z)). لو D(G(z)) = 1 يبقى −log 1 = 0، يعني أقل خسارة ممكنة: الـ generator خدع الـ discriminator تمامًا. لو D(G(z)) قريب من 0 الخسارة بتبقى كبيرة جدًا، ودي علامة إن الـ discriminator كشف التزييف."
+ },
+ {
+  "id": 70,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "What does the discriminator loss J_D try to achieve?",
+  "options": [
+   "Maximize D(G(z))",
+   "Minimize D(x)",
+   "Make D output 0.5 for everything",
+   "Push D(x) toward 1 and D(G(z)) toward 0"
+  ],
+  "answer": "D",
+  "explanation_en": "It wants to label real data as real and fake data as fake.",
+  "explanation_ar": "الإجابة الصح: D. الـ discriminator عايز يدّي الحقيقي قيمة قريبة من 1 والمزيف قيمة قريبة من 0، فبيرفع D(x) ويخفض D(G(z)). الاختيار A هو هدف الـ generator مش الـ discriminator، والاختيار C مش مفيد (لو طلع 0.5 لكل حاجة يبقى ما بيفرّقش)."
+ },
+ {
+  "id": 71,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "During the “Training Generator” step, the discriminator is:",
+  "options": [
+   "Trained at the same time",
+   "Removed from the network",
+   "Frozen (weights locked) while the error is backpropagated through it to update the generator",
+   "Replaced by a CNN"
+  ],
+  "answer": "C",
+  "explanation_en": "Only the generator weights are updated in this step.",
+  "explanation_ar": "الإجابة الصح: C. وقت تدريب الـ generator، الـ discriminator بيتقفّل (frozen) والـ error بيرجع بالـ backprop من خلاله لتحديث أوزان الـ generator بس. لو الاتنين اتحدّثوا مع بعض في نفس الخطوة اللعبة هتتلخبط ومش هنعرف مين بيتحسن."
+ },
+ {
+  "id": 72,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "During the “Training Discriminator” step:",
+  "options": [
+   "The generator is also trained",
+   "The generator is frozen and the discriminator sees both real samples and generated fakes",
+   "The generator is discarded",
+   "Only real images are given to the discriminator"
+  ],
+  "answer": "B",
+  "explanation_en": "The discriminator needs both real and fake samples to learn the difference.",
+  "explanation_ar": "الإجابة الصح: B. وقت تدريب الـ discriminator، الـ generator بيتقفّل، والـ discriminator بياخد صور حقيقية وصور مزيفة من الـ generator ويتعلم يفرّق بينهم. لو اديناه حقيقي بس مش هيتعلم المزيف شكله إيه."
+ },
+ {
+  "id": 73,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which expression is the GAN minimax objective?",
+  "options": [
+   "min over G, max over D of V(D, G)",
+   "max over G, max over D of V(D, G)",
+   "min over G, min over D of V(D, G)",
+   "max over G, min over D of V(D, G)"
+  ],
+  "answer": "A",
+  "explanation_en": "G minimizes while D maximizes V(D, G).",
+  "explanation_ar": "الإجابة الصح: A. الـ objective بتاع الـ GAN هو min على G و max على D لـ V(D, G). يعني الـ discriminator بيحاول يكبّر V والـ generator بيحاول يصغّره. الترتيب والاتجاه مهمين جدًا هنا."
+ },
+ {
+  "id": 74,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In V(D, G) = E[log D(x)] + E[log(1 - D(G(z)))], what do D and G each try to do?",
+  "options": [
+   "D minimizes V and G maximizes V",
+   "Both minimize V",
+   "Both maximize V",
+   "D maximizes V and G minimizes V"
+  ],
+  "answer": "D",
+  "explanation_en": "The discriminator is trying to maximize its reward V; the generator minimizes it.",
+  "explanation_ar": "الإجابة الصح: D. V بيقيس أداء الـ discriminator. الـ discriminator عايز يعظّم V (يصنّف صح)، والـ generator عايز يصغّره (يخدع). فهما عكس بعض بالظبط، وده معنى minimax."
+ },
+ {
+  "id": 75,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "If the discriminator were perfect (D(x) = 1 and D(G(z)) = 0), what would V(D, G) be?",
+  "options": [
+   "1",
+   "-1.386",
+   "0",
+   "Infinity"
+  ],
+  "answer": "C",
+  "explanation_en": "log 1 + log(1 - 0) = 0 + 0 = 0, the maximum possible value.",
+  "explanation_ar": "الإجابة الصح: C (يعني 0). لو الـ discriminator مثالي: D(x) = 1 وD(G(z)) = 0، فـ log 1 + log(1 − 0) = 0 + 0 = 0. وده أقصى قيمة ممكنة لـ V لأن اللوغاريتم لأي رقم أقل من 1 سالب، فالمجموع دايمًا أقل من أو يساوي صفر."
+ },
+ {
+  "id": 76,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which condition describes the Nash equilibrium of the GAN game?",
+  "options": [
+   "p_data != p_gen and D(x) = 0",
+   "p_data(x) = p_gen(x) and D(x) = 1/2 for all x",
+   "D(x) = 1 for all x",
+   "G outputs only zeros"
+  ],
+  "answer": "B",
+  "explanation_en": "At equilibrium the generated distribution matches the data and D cannot tell them apart.",
+  "explanation_ar": "الإجابة الصح: B. عند نقطة التوازن (Nash equilibrium) توزيع البيانات المولّدة بيساوي توزيع البيانات الحقيقية، فالـ discriminator ميعرفش يفرّق وبيدّي 1/2 لكل حاجة. دي الحالة المثالية اللي بنحاول نوصلها."
+ },
+ {
+  "id": 77,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "At the equilibrium (natural log), V(D, G) = log(1/2) + log(1/2) is about:",
+  "options": [
+   "-1.386",
+   "0",
+   "+1.386",
+   "-0.693"
+  ],
+  "answer": "A",
+  "explanation_en": "2 * (-0.693) = -1.386.",
+  "explanation_ar": "الإجابة الصح: A (يعني −1.386). عند التوازن D = 1/2 فـ V = log(1/2) + log(1/2) = 2 × (−0.693) = −1.386. خلّي بالك إن القيمة سالبة، لأن log 0.5 سالب."
+ },
+ {
+  "id": 78,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In the minibatch SGD algorithm, the hyperparameter k is:",
+  "options": [
+   "The number of generators",
+   "The minibatch size",
+   "The noise dimension",
+   "The number of discriminator update steps per generator update (the original GAN paper used k = 1)"
+  ],
+  "answer": "D",
+  "explanation_en": "k is the number of discriminator steps applied per generator step.",
+  "explanation_ar": "الإجابة الصح: D. k هو عدد خطوات تحديث الـ discriminator لكل خطوة تحديث للـ generator. في الورقة الأصلية استخدموا k = 1 لأنه الأرخص حسابيًا. مش عدد الـ generators ولا حجم الـ minibatch (ده m) ولا بعد الـ noise."
+ },
+ {
+  "id": 79,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In the training algorithm, how are the two networks updated?",
+  "options": [
+   "Descent for both",
+   "Ascent for both",
+   "The discriminator by ascending its stochastic gradient, the generator by descending its stochastic gradient",
+   "The discriminator by descent and the generator by ascent"
+  ],
+  "answer": "C",
+  "explanation_en": "D ascends log D(x) + log(1 - D(G(z))); G descends log(1 - D(G(z))).",
+  "explanation_ar": "الإجابة الصح: C. الـ discriminator بيعمل gradient ascent لأنه بيكبّر الـ objective، والـ generator بيعمل gradient descent لأنه بيصغّر log(1 − D(G(z))). فالاتنين عكس بعض في الاتجاه."
+ },
+ {
+  "id": 80,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "The generator loss is often written as -(1/m) sum log D(G(z)) instead of minimizing log(1 - D(G(z))). Why is this form often preferred?",
+  "options": [
+   "It makes the discriminator weaker",
+   "It gives the generator stronger gradients when the discriminator confidently rejects fakes (D(G(z)) near 0)",
+   "It removes the need for noise",
+   "It removes the need for a discriminator"
+  ],
+  "answer": "B",
+  "explanation_en": "Early in training fakes are easy to spot; the non-saturating form still gives a useful learning signal.",
+  "explanation_ar": "الإجابة الصح: B. لما الـ discriminator بيكشف المزيف بسهولة (D(G(z)) قريب من 0)، الدالة log(1 − D(G(z))) بتبقى مسطّحة والـ gradient ضعيف جدًا، فالـ generator بيتعلم ببطء. استخدام −log D(G(z)) بيدّي gradient أقوى في الحالة دي، فالـ generator يتعلم أسرع في أول التدريب. ده اللي بيتسمى non-saturating loss."
+ },
+ {
+  "id": 81,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "During GAN training, how does the discriminator curve D(x) change as p_gen moves toward p_data?",
+  "options": [
+   "It starts wavy and noisy, becomes a smooth sigmoid-like curve, and finally becomes flat at 0.5",
+   "It stays flat at 0 the whole time",
+   "It is always a step function",
+   "It is identical to p_data from the start"
+  ],
+  "answer": "A",
+  "explanation_en": "As p_gen approaches p_data, D can no longer separate the two.",
+  "explanation_ar": "الإجابة الصح: A. في الأول منحنى D(x) بيبقى متعرّج ومش مظبوط، وبعدين بيبقى ناعم زي الـ sigmoid، وفي الآخر بيبقى خط مستقيم عند 0.5 لأن الـ generator بقى بيقلّد الحقيقي لدرجة إن الـ discriminator مش عارف يفرّق. الاختيار B (خط عند 0 طول الوقت) معناه إن كل حاجة مزيفة، وده مش اللي بيحصل."
+ },
+ {
+  "id": 82,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In the GAN game, what does the generator want D(G(z)) to do?",
+  "options": [
+   "D(G(z)) to go down",
+   "D(G(z)) to stay fixed",
+   "D(G(z)) to be exactly 0.5",
+   "D(G(z)) to go up, while the discriminator wants it down"
+  ],
+  "answer": "D",
+  "explanation_en": "The two players push the same quantity in opposite directions.",
+  "explanation_ar": "الإجابة الصح: D. في صورة الميزان، الـ generator عايز D(G(z)) تعلى (يخدع الـ discriminator)، والـ discriminator عايزها تنزل. نفس الرقم وكل واحد بيشدّه ناحيته. ده بيوضح إن مصلحتهم متعاكسة."
+ },
+ {
+  "id": 83,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "What is the goal of GAN training?",
+  "options": [
+   "Make the discriminator loss infinite",
+   "Make z deterministic",
+   "Make the generated distribution p_g(G(z)) equal to the data distribution p_data(x)",
+   "Minimize the number of layers"
+  ],
+  "answer": "C",
+  "explanation_en": "The generator tries to match the real data distribution.",
+  "explanation_ar": "الإجابة الصح: C. هدف التدريب إن توزيع المزيف p_g يطابق توزيع الحقيقي p_data. وقتها المزيف يبقى مش مميّز عن الحقيقي. باقي الاختيارات ملهاش علاقة بالهدف الأساسي."
+ },
+ {
+  "id": 84,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In a fully trained GAN the discriminator cannot tell real from fake. What does it output approximately?",
+  "options": [
+   "0",
+   "0.5",
+   "1",
+   "A random very large number"
+  ],
+  "answer": "B",
+  "explanation_en": "At equilibrium D(x) = 1/2.",
+  "explanation_ar": "الإجابة الصح: B. بعد التدريب الناجح الـ discriminator مش عارف يفرّق، فبيدّي ≈ 0.5 لكل حاجة (يعني \"50/50 مش عارف\"). لو كان بيدّي 1 لكل حاجة أو 0 لكل حاجة يبقى بيتخبّط مش بيفرّق."
+ },
+ {
+  "id": 85,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "In the “Adversarial Learning” step, what happens when the generator fools the discriminator?",
+  "options": [
+   "The generator receives a positive update and the discriminator is penalized for its wrong decision",
+   "Both networks are penalized",
+   "Only the generator is penalized",
+   "Training stops immediately"
+  ],
+  "answer": "A",
+  "explanation_en": "Fooling D is a success for G and a mistake for D.",
+  "explanation_ar": "الإجابة الصح: A. لو الـ generator خدع الـ discriminator، الـ generator بياخد \"نقطة\" يعني تحديث إيجابي، والـ discriminator بيتعاقب لأنه غلط. وبكده كل واحد يتحسن. الاختيار B والاختيار C غلط لأن العقاب مش للاتنين ولا للـ generator."
+ },
+ {
+  "id": 86,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which sign suggests that a GAN has reached a well-trained state?",
+  "options": [
+   "The generator loss is exactly zero",
+   "The discriminator is 100% accurate",
+   "The generator outputs random noise",
+   "The discriminator struggles to distinguish real from fake samples"
+  ],
+  "answer": "D",
+  "explanation_en": "The generator then produces high-quality synthetic data.",
+  "explanation_ar": "الإجابة الصح: D. علامة إن الـ GAN اتدرب كويس هي إن الـ discriminator بيتعب في التفرقة بين الحقيقي والمزيف. معناها الـ generator بقى شاطر. لو الـ discriminator دقته 100% يبقى الـ generator لسه ضعيف، ولو الـ generator بيطلّع noise فده معناه إنه ما اتدربش."
+ },
+ {
+  "id": 87,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "SRGAN (Super-Resolution GAN) is used for:",
+  "options": [
+   "Text translation",
+   "Speech recognition",
+   "Image super-resolution",
+   "Clustering"
+  ],
+  "answer": "C",
+  "explanation_en": "SRGAN = super-resolution GAN.",
+  "explanation_ar": "الإجابة الصح: C. الـ SRGAN بيستخدم GAN لتكبير الصورة وتحسين دقتها (super-resolution)، فيطلّع تفاصيل شبه الأصلية، يعني تاخد صورة صغيرة مشوشة وتطلّع نسخة أوضح منها. مش للترجمة ولا للصوت ولا للـ clustering."
+ },
+ {
+  "id": 88,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which of these is a speech application of generative models?",
+  "options": [
+   "Image in-painting",
+   "Voice conversion",
+   "Video deblurring",
+   "Abstractive summarization"
+  ],
+  "answer": "B",
+  "explanation_en": "Voice conversion is listed under speech.",
+  "explanation_ar": "الإجابة الصح: B. voice conversion (تحويل صوت لصوت تاني) من تطبيقات الكلام. الـ in-painting والـ deblurring للصور والفيديو، والـ abstractive summarization للنصوص."
+ },
+ {
+  "id": 89,
+  "topic": "GAN fundamentals",
+  "topic_ar": "أساسيات الـ GAN",
+  "question": "Which of these is a natural-language application of generative models?",
+  "options": [
+   "Text style transfer",
+   "Face aging",
+   "Video frame prediction",
+   "Voice separation"
+  ],
+  "answer": "A",
+  "explanation_en": "Text style transfer is listed under natural language.",
+  "explanation_ar": "الإجابة الصح: A. text style transfer (تغيير أسلوب النص) من تطبيقات اللغة. الـ face aging صور، والـ video frame prediction فيديو، والـ voice separation صوت."
+ },
+ {
+  "id": 90,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "Which description fits a Vanilla GAN?",
+  "options": [
+   "It uses CNNs to transfer style between domains",
+   "It takes class labels as extra input",
+   "It is the basic generator/discriminator model, commonly built with MLPs, and training can be unstable",
+   "It uses two generators and two discriminators"
+  ],
+  "answer": "C",
+  "explanation_en": "Vanilla GAN is the basic model and may need careful tuning.",
+  "explanation_ar": "الإجابة الصح: C. الـ Vanilla GAN هو النسخة الأساسية: generator وdiscriminator، وغالبًا بتتبني بـ MLP، وتدريبه ممكن يبقى مش مستقر ويحتاج ضبط. الاختيار A ده CycleGAN، وB ده cGAN، وD ده DiscoGAN."
+ },
+ {
+  "id": 91,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "What makes a Conditional GAN (cGAN) different?",
+  "options": [
+   "It uses no extra input",
+   "It uses labels or conditions (e.g. the label “cat”) to guide what the generator creates",
+   "It translates unpaired images",
+   "It builds images progressively from low resolution"
+  ],
+  "answer": "B",
+  "explanation_en": "The condition steers the generated output.",
+  "explanation_ar": "الإجابة الصح: B. الـ cGAN بنديله معلومة إضافية (label أو condition) زي \"قطة\" عشان يولّد النوع المطلوب. من غيرها الـ GAN بيولّد أي حاجة عشوائية من البيانات، ومش هنقدر نتحكم في الناتج."
+ },
+ {
+  "id": 92,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "What is special about a Deep Convolutional GAN (DCGAN)?",
+  "options": [
+   "It uses only MLPs",
+   "It uses RNNs",
+   "It uses LSTMs",
+   "It uses CNNs in both networks: the generator builds images by upsampling and the discriminator analyzes image features"
+  ],
+  "answer": "D",
+  "explanation_en": "DCGAN = GAN with convolutional networks.",
+  "explanation_ar": "الإجابة الصح: D. الـ DCGAN بيستخدم CNN في الاتنين: الـ generator بيكبّر الصورة بالـ upsampling والـ discriminator بيحلل الـ features. ده بيدّي صور أحسن من MLP. لو كان بيستخدم RNN أو LSTM مكانش اسمه Convolutional."
+ },
+ {
+  "id": 93,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "What is StyleGAN known for?",
+  "options": [
+   "Generating high-resolution images while controlling style from broad features to fine textures across layers",
+   "Unpaired image translation",
+   "A pyramid of low-resolution images",
+   "Using class labels as the only input"
+  ],
+  "answer": "A",
+  "explanation_en": "Its generator adds information from broad features to fine textures across layers.",
+  "explanation_ar": "الإجابة الصح: A. الـ StyleGAN بيولّد صور عالية الدقة وبيتحكم في الـ style على مستويات: من الملامح العامة (شكل الوش) لحد التفاصيل الدقيقة (الشعر والبشرة). الاختيار B ده CycleGAN، وC ده LAPGAN."
+ },
+ {
+  "id": 94,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "What is the key idea of CycleGAN?",
+  "options": [
+   "Using class labels",
+   "Building a pyramid of resolutions",
+   "Cycle consistency: translate an image to the other domain and back, and keep the reconstruction close to the original, using unpaired images",
+   "Freezing the discriminator"
+  ],
+  "answer": "C",
+  "explanation_en": "Forward and backward translation must reproduce the original image.",
+  "explanation_ar": "الإجابة الصح: C. الـ CycleGAN بيحوّل صورة من domain لـ domain تاني من غير صور متقابلة (unpaired)، وبيستخدم cycle consistency: تحوّل الصورة وترجّعها، ولازم الصورة اللي رجعت تشبه الأصلية. ده اللي بيخلّيه يتعلم من غير أزواج."
+ },
+ {
+  "id": 95,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "How does LAPGAN (Laplacian Pyramid GAN) generate an image?",
+  "options": [
+   "In one shot at full resolution",
+   "Progressively: it starts with a low-resolution image and a series of GAN stages adds detail at higher resolutions",
+   "By translating between two domains",
+   "By conditioning on labels"
+  ],
+  "answer": "B",
+  "explanation_en": "LAPGAN builds the image coarse to fine.",
+  "explanation_ar": "الإجابة الصح: B. الـ LAPGAN بيبدأ بصورة صغيرة قليلة الدقة، وكل مرحلة GAN بتضيف تفاصيل أكتر لحد ما توصل لدقة عالية. زي رسام بيرسم الخطوط العريضة الأول وبعدين التفاصيل. مش بيعمل الصورة بخطوة واحدة."
+ },
+ {
+  "id": 96,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "Which setup does DiscoGAN use?",
+  "options": [
+   "One generator and one discriminator",
+   "One generator and two discriminators",
+   "Two generators and one discriminator",
+   "Two generators and two discriminators, learning relations between two domains without paired data"
+  ],
+  "answer": "D",
+  "explanation_en": "It translates between domains and reconstructs the input.",
+  "explanation_ar": "الإجابة الصح: D. الـ DiscoGAN فيه generatorين وdiscriminatorين، بيتعلم العلاقة بين domainين من غير أزواج صور، وبيترجم ذهابًا وإيابًا ويعيد بناء الـ input. لو كان generator واحد وdiscriminator واحد كان Vanilla."
+ },
+ {
+  "id": 97,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "You have a folder of horse photos and a separate, unrelated folder of zebra photos (no matching pairs). You want to turn horses into zebras. Which model fits best?",
+  "options": [
+   "CycleGAN",
+   "cGAN",
+   "A vanilla GAN with MLPs",
+   "LAPGAN"
+  ],
+  "answer": "A",
+  "explanation_en": "It learns the translation from unpaired images using cycle consistency. (DiscoGAN follows a similar idea.)",
+  "explanation_ar": "الإجابة الصح: A. معاك صور خيول وصور حمير وحشية منفصلة من غير أزواج، فمحتاج unpaired translation وده بالظبط شغل الـ CycleGAN. الـ cGAN محتاج labels، والـ vanilla GAN مش بيترجم بين domains، والـ LAPGAN للتوليد التدريجي. (والـ DiscoGAN فكرته شبه CycleGAN.)"
+ },
+ {
+  "id": 98,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "With D(x) = 0.9 and D(G(z)) = 0.3, the discriminator loss is L_D = -[log D(x) + log(1 - D(G(z)))]. What is its value (natural log)?",
+  "options": [
+   "0.357",
+   "1.715",
+   "0.462",
+   "0.105"
+  ],
+  "answer": "C",
+  "explanation_en": "-[log 0.9 + log 0.7] = -[-0.1054 - 0.3567] = about 0.462.",
+  "explanation_ar": "الإجابة الصح: C (يعني 0.462). L_D = −[log 0.9 + log 0.7] = −[−0.1054 − 0.3567] = 0.462. يعني الـ discriminator شغّال كويس: بيدّي 0.9 للحقيقي و0.3 للمزيف. خلّي بالك إنك بتحسب log(1 − 0.3) = log 0.7 مش log 0.3."
+ },
+ {
+  "id": 99,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "For the same case, what is the generator minimax loss L_G = log(1 - D(G(z)))?",
+  "options": [
+   "0.357",
+   "-0.357",
+   "-0.105",
+   "0.462"
+  ],
+  "answer": "B",
+  "explanation_en": "log(0.7) is about -0.3567.",
+  "explanation_ar": "الإجابة الصح: B (يعني −0.357). L_G = log(1 − 0.3) = log 0.7 = −0.357. القيمة سالبة طبيعي لأن log لأي رقم أقل من 1 سالب. الاختيار A موجب فمستحيل، والاختيار D ده L_D مش L_G."
+ },
+ {
+  "id": 100,
+  "topic": "Types of GANs and numerical example",
+  "topic_ar": "أنواع الـ GAN ومثال رقمي",
+  "question": "The generator improves so that D(G(z)) becomes 0.8, while D(x) stays 0.9. What is the new discriminator loss and what does it mean?",
+  "options": [
+   "0.462, unchanged",
+   "0.105, it decreases",
+   "0.357, the discriminator is winning",
+   "About 1.715, it increases because the discriminator is fooled more often"
+  ],
+  "answer": "D",
+  "explanation_en": "-[log 0.9 + log 0.2] = -[-0.1054 - 1.6094] = about 1.715. A higher D(G(z)) means a worse discriminator, so its loss grows.",
+  "explanation_ar": "الإجابة الصح: D (حوالي 1.715). بعد ما الـ generator اتحسن، D(G(z)) بقت 0.8، فـ L_D = −[log 0.9 + log 0.2] = −[−0.1054 − 1.6094] ≈ 1.715. الخسارة زادت لأن الـ discriminator اتخدع أكتر وبقى بيدّي المزيف 0.8 وهو لازم يدّيه قريب من 0. يعني زيادة الـ loss هنا معناها إن الـ discriminator بقى أضعف، وده معنى إن الـ generator بقى أشطر."
+ }
+]
